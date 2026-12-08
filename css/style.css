@@ -1,0 +1,441 @@
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #070707;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Cursor ─────────────────────────────────────────────────────────── */
+
+.cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.custom-cursor {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transform-origin: top left;
+  transform: translateZ(0);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  image-rendering: auto;
+  will-change: transform;
+  user-select: none;
+  pointer-events: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-user-drag: none;
+}
+
+body.cursor-hover .custom-cursor {
+  transform: scale(0.8) translateZ(0);
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────────── */
+
+.content-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0c0c0c;
+  overflow: hidden;
+  transition: filter 1.0s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.8s ease;
+}
+
+.content-wrapper.blurred {
+  filter: blur(18px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+
+.content-wrapper.unblurred {
+  filter: blur(0px);
+  opacity: 1;
+  pointer-events: auto;
+  user-select: auto;
+}
+
+.portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* ─── Eye Animation ──────────────────────────────────────────────────────────── */
+
+.eye-wrapper {
+  position: relative;
+  width: 200px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-svg {
+  display: block;
+  overflow: visible;
+}
+
+.eyelid-contour {
+  transform-origin: 100px 50px;
+  will-change: transform;
+  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.btn-hovered .eyelid-contour {
+  transform: scale(1.02, 1.28);
+}
+
+.eyelid-contour.blink-anim {
+  animation: eyelidBlinkNormal 0.48s cubic-bezier(0.37, 0, 0.22, 1) !important;
+}
+
+body.btn-hovered .eyelid-contour.blink-anim {
+  animation: eyelidBlinkWide 0.48s cubic-bezier(0.37, 0, 0.22, 1) !important;
+}
+
+@keyframes eyelidBlinkNormal {
+  0% {
+    transform: scale(1, 1);
+  }
+
+  43% {
+    transform: scale(1, 0.04);
+  }
+
+  57% {
+    transform: scale(1, 0.04);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes eyelidBlinkWide {
+  0% {
+    transform: scale(1.02, 1.28);
+  }
+
+  43% {
+    transform: scale(1.02, 0.04);
+  }
+
+  57% {
+    transform: scale(1.02, 0.04);
+  }
+
+  100% {
+    transform: scale(1.02, 1.28);
+  }
+}
+
+#eye-iris {
+  will-change: transform;
+}
+
+#eye-pupil {
+  will-change: transform;
+}
+
+.pupil-circle {
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.btn-hovered .pupil-circle {
+  transform: scale(1.25);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────────── */
+
+.button-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.sci-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 3px;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.sci-btn:hover {
+  transform: scale(1.08);
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sci-btn:active {
+  transform: scale(1.02);
+}
+
+/* ─── Music Player ───────────────────────────────────────────────────────────── */
+
+.music-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 390px;
+  user-select: none;
+}
+
+.music-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  padding: 0 1px;
+}
+
+.music-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  outline: none;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.music-toggle-btn:hover {
+  opacity: 0.8;
+}
+
+.music-progress-bar {
+  width: 100%;
+  height: 1.5px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.music-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #ffffff;
+  border-radius: 1px;
+  transition: width 0.15s linear;
+}
+
+/* ─── Overlay & Scatter ──────────────────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: auto;
+  user-select: none;
+  background: transparent;
+}
+
+.overlay.dismissed {
+  pointer-events: none;
+}
+
+.terminal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.click-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: pre;
+  display: inline-block;
+}
+
+.click-line {
+  width: 140px;
+  height: 1px;
+  background-color: #ffffff;
+  margin-top: 8px;
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: expandLine 0.75s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes expandLine {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Individual scatter characters — transform targets are set via JS. */
+.scatter-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transition:
+    transform var(--duration, 0.85s) cubic-bezier(0.12, 0.8, 0.32, 1),
+    opacity var(--duration, 0.85s) ease-out,
+    filter var(--duration, 0.85s) ease-out;
+}
+
+.scatter-char.flung {
+  transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(var(--scale));
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.click-line.flung {
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 600px),
+(hover: none) and (pointer: coarse) {
+  * {
+    cursor: auto !important;
+  }
+
+  .cursor-container {
+    display: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .content-wrapper {
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  .portal-card {
+    padding: 0 24px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .eye-wrapper {
+    transform: scale(0.78);
+    margin-bottom: -8px;
+  }
+
+  .button-container {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 28px;
+  }
+
+  .button-container .sci-btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+
+  .music-container {
+    max-width: 280px;
+    margin-top: 20px;
+  }
+
+  .music-title {
+    font-size: 9px;
+    letter-spacing: 0.09em;
+  }
+
+  .music-toggle-btn {
+    font-size: 10px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+  }
+
+  .click-text {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+  }
+}
