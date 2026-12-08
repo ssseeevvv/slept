@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flaresified — YouTube, Twitter, Discord">
+  <meta name="theme-color" content="#141414">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="flaire.bio">
+  <meta property="og:description" content="⚲ Saturn Valley ^^">
+  <title></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div id="cursor-container" class="cursor-container">
+    <img src="assets/cursor/Normal Select.cur" class="custom-cursor" alt="Cursor" aria-hidden="true">
+  </div>
+
+  <main id="content-wrapper" class="content-wrapper blurred">
+    <div class="portal-card">
+
+      <div class="eye-wrapper" id="eye-wrapper">
+        <svg class="eye-svg" viewBox="0 0 200 100" width="200" height="100" aria-label="Lineart Eye">
+          <defs>
+            <clipPath id="almond-clip">
+              <path id="clip-contour" class="eyelid-contour"
+                d="M 12 50 C 48 16, 152 16, 188 50 C 152 84, 48 84, 12 50 Z" />
+            </clipPath>
+          </defs>
+
+          <g clip-path="url(#almond-clip)">
+            <g id="eye-iris" transform="translate(100, 50)">
+              <circle cx="0" cy="0" r="26" fill="none" stroke="#ffffff" stroke-width="1.8" />
+            </g>
+
+            <g id="eye-pupil" transform="translate(100, 50)">
+              <circle class="pupil-circle" cx="0" cy="0" r="10" fill="#ffffff" />
+            </g>
+          </g>
+
+          <path id="eyelid-stroke" class="eyelid-contour" vector-effect="non-scaling-stroke"
+            d="M 12 50 C 48 16, 152 16, 188 50 C 152 84, 48 84, 12 50 Z" fill="none" stroke="#ffffff" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <nav class="button-container" id="button-container" aria-label="Social links">
+        <button type="button" class="sci-btn" id="btn-youtube" data-file="data/YouTube.txt"
+          data-fallback="https://youtube.com/@Flaresified">
+          <span class="btn-text">YouTube</span>
+        </button>
+
+        <button type="button" class="sci-btn" id="btn-twitter" data-file="data/Twitter.txt"
+          data-fallback="https://x.com/sevsleep">
+          <span class="btn-text">Twitter / X</span>
+        </button>
+
+        <button type="button" class="sci-btn" id="btn-github" data-file="data/Github.txt"
+          data-fallback="https://github.com/ssseeevvv">
+          <span class="btn-text">Github</span>
+        </button>
+      </nav>
+
+      <div class="music-container" id="music-container">
+        <div class="music-header">
+          <span class="music-title">Pokemon Silver/Gold/Crystal - National Park</span>
+          <button type="button" class="music-toggle-btn" id="music-toggle-btn" aria-label="Toggle Playback">
+            <span class="btn-bracket">[</span>
+            <span id="music-toggle-text">PAUSE</span>
+            <span class="btn-bracket">]</span>
+          </button>
+        </div>
+        <div class="music-progress-bar">
+          <div class="music-progress-fill" id="music-progress-fill"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="overlay" class="overlay">
+    <div class="terminal-container">
+      <p id="click-text" class="click-text" aria-label="Click Anywhere">Click Anywhere</p>
+      <div id="click-line" class="click-line"></div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
